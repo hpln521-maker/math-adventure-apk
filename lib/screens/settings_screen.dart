@@ -9,7 +9,7 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   late bool hint;
   late int diff;
-  @override void initState() { super.initState(); hint = widget.storage.hintEnabled(); diff = widget.storage.difficultyMode(); }
+  @override void initState() { super.initState(); hint = widget.storage.hintEnabled; diff = widget.storage.difficultyMode; }
   @override Widget build(BuildContext context) {
     return Scaffold(appBar: AppBar(title: Text('设置')), body: ListView(padding: EdgeInsets.all(16), children: [
       SwitchListTile(title: Text('显示思路提示'), value: hint, onChanged: (v) { setState(() => hint = v); widget.storage.hintEnabled = v; }),

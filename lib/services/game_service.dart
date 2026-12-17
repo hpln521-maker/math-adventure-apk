@@ -23,7 +23,7 @@ class GameService {
   }
 
   List<Question> applyDifficulty(List<Question> qs, String levelId) {
-    final mode = storage.difficultyMode();
+    final mode = storage.difficultyMode;
     var list = List<Question>.from(qs);
     if (rewardLevels.contains(levelId)) {
       list = list.where((q) => q.difficulty == Difficulty.basic).toList();
@@ -47,7 +47,7 @@ class GameService {
   }
 
   bool shouldShowHint(String levelId) =>
-      levelHintOverride[levelId] ?? storage.hintEnabled();
+      levelHintOverride[levelId] ?? storage.hintEnabled;
 
   void onWrongAnswer(Question q, int consecutiveWrong, void Function(String) showHint) {
     storage.addWrongQuestion(q);

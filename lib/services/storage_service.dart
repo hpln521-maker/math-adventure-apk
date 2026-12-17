@@ -31,9 +31,10 @@ class StorageService {
     if (!l.contains(b)) { l.add(b); _prefs?.setStringList('badges', l); }
   }
 
-  bool hintEnabled() => _prefs?.getBool('hint_enabled') ?? true;
+  bool get hintEnabled => _prefs?.getBool('hint_enabled') ?? true;
   set hintEnabled(bool v) => _prefs?.setBool('hint_enabled', v);
-  int difficultyMode() => _prefs?.getInt('difficulty_mode') ?? 0; // 0=自动,1=基础,2=中档
+  int get difficultyMode => _prefs?.getInt('difficulty_mode') ?? 0; // 0=自动,1=基础,2=中档
+  set difficultyMode(int v) => _prefs?.setInt('difficulty_mode', v);
 
   List<Question> getWrongQuestions() {
     final s = _prefs?.getString('wrong_questions') ?? '[]';
